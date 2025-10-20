@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - لم يتم العثور على الصفحة</title>
+    <style>
+  /* إعدادات أساسية */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: #0f0f0f;
+    color: #ffffff;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* الحاوية */
+.error-container {
+    padding: 30px;
+}
+
+/* الرقم الكبير */
+h1 {
+    font-size: 160px;
+    color: #ff0055;
+    text-shadow: 0 0 20px #ff0055;
+    transition: transform 0.3s;
+}
+
+h1:hover {
+    transform: scale(1.05);
+}
+
+/* الرسالة */
+p {
+    font-size: 22px;
+    margin-bottom: 40px;
+    color: #cccccc;
+}
+
+/* زر نيون */
+.neon-button {
+    display: inline-block;
+    padding: 14px 28px;
+    font-size: 18px;
+    color: #fff;
+    text-decoration: none;
+    border: 2px solid #00ffc3;
+    border-radius: 8px;
+    position: relative;
+    transition: 0.3s;
+    background: transparent;
+    box-shadow: 0 0 10px #00ffc3, 0 0 20px #00ffc3 inset;
+}
+
+.neon-button:hover {
+    background-color: #00ffc3;
+    color: #000;
+    box-shadow: 0 0 20px #00ffc3, 0 0 40px #00ffc3 inset;
+}
+  </style>
+</head>
+<body>
+    <div class="error-container">
+        <h1 class="glow">404</h1>
+        <p>عذرًا، الصفحة التي تحاول الوصول إليها غير موجودة.</p>
+        <a href="#" onclick="goHome()" class="neon-button">العودة للرئيسية</a>
+    </div>
+
+    <script>
+  function goHome() {
+    // عدل الرابط حسب موقعك
+    window.location.href = "/";
+}
+  </script>
+</body>
+</html>

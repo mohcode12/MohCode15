@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطأ 404 - الصفحة غير موجودة</title>
+  <style>
+  ملف CSS (styles.css):
+
+```css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.error-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 60px 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    animation: slideDown 0.8s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.error-code {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.digit {
+    font-size: 80px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: bounce 1s ease-in-out infinite;
+}
+
+.digit:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.digit:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.error-title {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.error-description {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.suggestions {
+    background: #f5f5f5;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    text-align: right;
+}
+
+.suggestions p {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.suggestions ul {
+    list-style: none;
+    text-align: right;
+}
+
+.suggestions li {
+    color: #666;
+    padding: 8px 0;
+    padding-right: 20px;
+    position: relative;
+}
+
+.suggestions li:before {
+    content: "✓";
+    position: absolute;
+    right: 0;
+    color: #667eea;
+    font-weight: bold;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+}
+
+.btn-secondary:hover {
+    background: #667eea;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.search-input {
+    flex: 1;
+    border: 1px solid #ddd;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    direction: rtl;
+    text-align: right;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+}
+
+.search-btn {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+    background: #764ba2;
+}
+
+.decorative-elements {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-item {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+}
+
+.floating-item:nth-child(1) {
+    top: 10%;
+    left: 10%;
+}
+
+.floating-item:nth-child(2) {
+    top: 60%;
+    right: 10%;
+    width: 40px;
+    height: 40px;
+}
+
+.floating-item:nth-child(3) {
+    bottom: 20%;
+    left: 20%;
+    width: 50px;
+    height: 50px;
+}
+
+.floating-item:nth-child(4) {
+    top: 40%;
+    right: 5%;
+    width: 35px;
+    height: 35px;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-30px);
+    }
+}
+
+@media (max-width: 768px) {
+    .error-content {
+        padding: 40px 30px;
+        max-width: 90%;
+    }
+
+    .error-code {
+        gap: 10px;
+    }
+
+    .digit {
+        font-size: 50px;
+    }
+
+    .error-title {
+        font-size: 24px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-input,
+    .search-btn {
+        width: 100%;
+    }
+}
+```
+  </style>
+</head>
+<body>
+    <div class="container">
+        <div class="error-content">
+            <div class="error-code">
+                <span class="digit">4</span>
+                <span class="digit">0</span>
+                <span class="digit">4</span>
+            </div>
+            
+            <h1 class="error-title">عذراً، الصفحة غير موجودة</h1>
+            
+            <p class="error-description">
+                يبدو أن الصفحة التي تبحث عنها قد تم حذفها أو نقلها أو غير متاحة حالياً.
+            </p>
+            
+            <div class="suggestions">
+                <p>قد تكون المشاكل التالية السبب:</p>
+                <ul>
+                    <li>عنوان URL غير صحيح</li>
+                    <li>انتهاء صلاحية الرابط</li>
+                    <li>مشكلة في الاتصال بالخادم</li>
+                </ul>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="goHome()">العودة للرئيسية</button>
+                <button class="btn btn-secondary" onclick="goBack()">العودة للصفحة السابقة</button>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ابحث عن شيء..." class="search-input">
+                <button class="search-btn" onclick="handleSearch()">بحث</button>
+            </div>
+        </div>
+        
+        <div class="decorative-elements">
+            <div class="floating-item" style="animation-delay: 0s;"></div>
+            <div class="floating-item" style="animation-delay: 0.5s;"></div>
+            <div class="floating-item" style="animation-delay: 1s;"></div>
+            <div class="floating-item" style="animation-delay: 1.5s;"></div>
+        </div>
+    </div>
+    
+    <script>
+  ملف JavaScript (script.js):
+
+```javascript
+// الانتقال للصفحة الرئيسية
+function goHome() {
+    window.location.href = '/';
+    // أو استخدم: window.location.href = 'https://yoursite.com';
+}
+
+// العودة للصفحة السابقة
+function goBack() {
+    if (document.referrer) {
+        window.history.back();
+    } else {
+        goHome();
+    }
+}
+
+// معالجة البحث
+function handleSearch() {
+    const searchInput = document.getElementById('searchInput');
+    const searchTerm = searchInput.value.trim();
+    
+    if (searchTerm === '') {
+        alert('يرجى إدخال كلمة البحث');
+        return;
+    }
+    
+    // استخدم محرك البحث الخاص بك
+    window.location.href = `/search?q=${encodeURIComponent(searchTerm)}`;
+    // أو: window.location.href = `https://www.google.com/search?q=${encodeURIComponent(searchTerm)}`;
+}
+
+// السماح بالبحث عند الضغط على Enter
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchInput');
+    
+    searchInput.addEventListener('keypress', function(event) {
+        if (event.key === 'Enter') {
+            handleSearch();
+        }
+    });
+    
+    // تأثيرات إضافية عند تحميل الصفحة
+    addPageLoadEffects();
+});
+
+// إضافة تأثيرات عند تحميل الصفحة
+function addPageLoadEffects() {
+    const errorContent = document.querySelector('.error-content');
+    
+    // إضافة حركة عند التحميل
+    errorContent.style.animation = 'slideDown 0.8s ease-out';
+    
+    // إضافة تأثير صوت (اختياري)
+    playLoadSound();
+}
+
+// تشغيل صوت عند التحميل (اختياري)
+function playLoadSound() {
+    // يمكنك إضافة ملف صوت إذا أردت
+    // const audio = new Audio('path/to/sound.mp3');
+    // audio.volume = 0.3;
+    // audio.play().catch(e => console.log('Audio play failed:', e));
+}
+
+// تتبع الأخطاء
+window.addEventListener('error', function(event) {
+    console.error('حدث خطأ:', event.error);
+});
+
+// إضافة تأثيرات تفاعلية على الأزرار
+document.addEventListener('DOMContentLoaded', function() {
+    const buttons = document.querySelectorAll('.btn');
+    
+    buttons.forEach(button => {
+        button.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.05)';
+        });
+        
+        button.addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1)';
+        });
+    });
+});
+
+// فحص الاتصال بالإنترنت
+function checkConnection() {
+    if (!navigator.onLine) {
+        alert('يبدو أن لا توجد اتصال إنترنت');
+    }
+}
+
+// استدعاء فحص الاتصال عند تحميل الصفحة
+window.addEventListener('load', checkConnection);
+```
+  </script>
+</body>
+</html>

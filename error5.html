@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - الصفحة غير موجودة</title>
+    <style>
+  ملف CSS (styles.css):
+
+```css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --tertiary-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --dark-bg: #0f172a;
+    --card-bg: rgba(15, 23, 42, 0.7);
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+    background: var(--dark-bg);
+    color: #e2e8f0;
+    line-height: 1.6;
+    position: relative;
+}
+
+/* الخلفية المتحركة */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.gradient-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.7;
+    animation: float 15s ease-in-out infinite;
+}
+
+.blob-1 {
+    width: 400px;
+    height: 400px;
+    top: -10%;
+    left: 10%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    width: 350px;
+    height: 350px;
+    bottom: -5%;
+    right: 10%;
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    animation-delay: 2s;
+}
+
+.blob-3 {
+    width: 300px;
+    height: 300px;
+    top: 50%;
+    right: -5%;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    33% {
+        transform: translate(50px, -50px);
+    }
+    66% {
+        transform: translate(-50px, 50px);
+    }
+}
+
+/* الجسيمات */
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* المحتوى الرئيسي */
+.container {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.error-card {
+    backdrop-filter: blur(20px);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 30px;
+    padding: 60px 40px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    animation: cardSlideIn 0.8s ease-out;
+    transition: all 0.3s ease;
+}
+
+@keyframes cardSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* رمز الخطأ */
+.error-code-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rotating-ring {
+    position: absolute;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    animation: spin 8s linear infinite;
+}
+
+.ring-1 {
+    width: 180px;
+    height: 180px;
+    border-top-color: #667eea;
+    border-right-color: #764ba2;
+    animation-delay: 0s;
+}
+
+.ring-2 {
+    width: 120px;
+    height: 120px;
+    border-bottom-color: #f093fb;
+    border-left-color: #f5576c;
+    animation-delay: 1s;
+    animation-direction: reverse;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.error-code {
+    font-size: 100px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #f5576c);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 8s ease infinite;
+    letter-spacing: -3px;
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* النصوص */
+.error-title {
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #ffffff, #cbd5e1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.error-description {
+    font-size: 18px;
+    text-align: center;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+}
+
+.error-subtitle {
+    font-size: 14px;
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 40px;
+}
+
+/* بطاقات المساعدة */
+.help-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.help-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.help-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(102, 126, 234, 0.5);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+}
+
+.card-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.help-card:nth-child(2) .card-icon {
+    animation-delay: 0.1s;
+}
+
+.help-card:nth-child(3) .card-icon {
+    animation-delay: 0.2s;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.help-card h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #e2e8f0;
+}
+
+.help-card p {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+/* صندوق البحث */
+.search-box-wrapper {
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    border-radius: 16px;
+    padding: 12px 20px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.search-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s;
+    pointer-events: none;
+}
+
+.search-box:focus-within {
+    border-color: rgba(102, 126, 234, 0.8);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+}
+
+.search-icon {
+    width: 20px;
+    height: 20px;
+    color: #94a3b8;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #e2e8f0;
+    font-size: 16px;
+    outline: none;
+    text-align: right;
+}
+
+.search-input::placeholder {
+    color: #64748b;
+}
+
+.search-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.search-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.search-btn:active {
+    transform: translateY(0);
+}
+
+/* الأزرار */
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-icon {
+    font-size: 18px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary:active {
+    transform: translateY(-1px);
+}
+
+/* التذييل */
+.footer-text {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-text p {
+    font-size: 13px;
+    color: #94a3b8;
+    margin: 5px 0;
+}
+
+.copyright {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* الاستجابة للأجهزة الصغيرة */
+@media (max-width: 768px) {
+    .error-card {
+        padding: 40px 25px;
+        border-radius: 25px;
+    }
+
+    .error-code-container {
+        width: 150px;
+        height: 150px;
+        margin-bottom: 30px;
+    }
+
+    .error-code {
+        font-size: 70px;
+    }
+
+    .ring-1 {
+        width: 140px;
+        height: 140px;
+    }
+
+    .ring-2 {
+        width: 90px;
+        height: 90px;
+    }
+
+    .error-title {
+        font-size: 28px;
+    }
+
+    .error-description {
+        font-size: 16px;
+    }
+
+    .action-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .help-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .search-box {
+        padding: 10px 15px;
+    }
+
+    .search-input {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .error-card {
+        padding: 30px 20px;
+    }
+
+    .error-code {
+        font-size: 50px;
+    }
+
+    .error-title {
+        font-size: 24px;
+    }
+
+    .btn {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+}
+```
+  </style>
+</head>
+<body>
+    <!-- الخلفية المتحركة -->
+    <div class="background-animation">
+        <div class="gradient-blob blob-1"></div>
+        <div class="gradient-blob blob-2"></div>
+        <div class="gradient-blob blob-3"></div>
+    </div>
+
+    <!-- الجسيمات -->
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <div class="error-card">
+            <!-- رمز الخطأ المتحرك -->
+            <div class="error-code-container">
+                <div class="rotating-ring ring-1"></div>
+                <div class="rotating-ring ring-2"></div>
+                <div class="error-code">404</div>
+            </div>
+
+            <!-- العنوان -->
+            <h1 class="error-title">عذراً، الصفحة غير موجودة</h1>
+
+            <!-- الوصف -->
+            <p class="error-description">
+                يبدو أن الصفحة التي تبحث عنها قد اختفت في الفضاء الرقمي
+            </p>
+            <p class="error-subtitle">لا تقلق، يمكنك العودة والبدء من جديد</p>
+
+            <!-- نقاط المساعدة -->
+            <div class="help-cards">
+                <div class="help-card">
+                    <div class="card-icon">🔗</div>
+                    <h3>عنوان URL خاطئ</h3>
+                    <p>تحقق من الرابط المدخل</p>
+                </div>
+                <div class="help-card">
+                    <div class="card-icon">⏰</div>
+                    <h3>انتهت الصلاحية</h3>
+                    <p>قد يكون الرابط قديماً</p>
+                </div>
+                <div class="help-card">
+                    <div class="card-icon">🌐</div>
+                    <h3>خطأ في الخادم</h3>
+                    <p>حاول مرة أخرى لاحقاً</p>
+                </div>
+            </div>
+
+            <!-- صندوق البحث -->
+            <div class="search-box-wrapper">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="ابحث عن شيء..."
+                        class="search-input"
+                    >
+                    <button class="search-btn" onclick="handleSearch()">بحث</button>
+                </div>
+            </div>
+
+            <!-- الأزرار -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="goHome()">
+                    <span class="btn-icon">🏠</span>
+                    <span>العودة للرئيسية</span>
+                </button>
+                <button class="btn btn-secondary" onclick="goBack()">
+                    <span class="btn-icon">←</span>
+                    <span>الصفحة السابقة</span>
+                </button>
+            </div>
+
+            <!-- التذييل -->
+            <div class="footer-text">
+                <p>إذا استمرت المشكلة، يرجى التواصل مع فريق الدعم</p>
+                <p class="copyright">© 2025 - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+  ملف JavaScript (script.js):
+
+```javascript
+// ==================== إنشاء الجسيمات ====================
+function createParticles() {
+    const container = document.getElementById('particlesContainer');
+    const particleCount = 80;
+
+    for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        
+        // موضع عشوائي
+        const x = Math.random() * window.innerWidth;
+        const y = Math.random() * window.innerHeight;
+        const size = Math.random() * 6 + 2;
+        const duration = Math.random() * 10 + 15;
+        const delay = Math.random() * 5;
+        
+        particle.style.left = x + 'px';
+        particle.style.top = y + 'px';
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.animation = `floatParticle ${duration}s ease-in-out ${delay}s infinite`;
+        
+        container.appendChild(particle);
+    }
+
+    // إضافة أنيميشن الجسيمات
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes floatParticle {
+            0%, 100% {
+                transform: translate(0, 0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * -100}px);
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.5;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+}
+
+// ==================== وظائف الملاحة ====================
+function goHome() {
+    window.location.href = '/';
+    // أو استخدم: window.location.href = 'https://yoursite.com';
+}
+
+function goBack() {
+    if (document.referrer) {
+        window.history.back();
+    } else {
+        goHome();
+    }
+}
+
+// ==================== وظيفة البحث ====================
+function handleSearch() {
+    const searchInput = document.getElementById('searchInput');
+    const searchTerm = searchInput.value.trim();
+    
+    if (searchTerm === '') {
+        showNotification('يرجى إدخال كلمة البحث', 'warning');
+        return;
+    }
+
+    // استخدم محرك البحث الخاص بك
+    window.location.href = `/search?q=${encodeURIComponent(searchTerm)}`;
+    // أو: window.location.href = `https://www.google.com/search?q=${encodeURIComponent(searchTerm)}`;
+}
+
+// السماح بالبحث عند الضغط على Enter
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchInput');
+    
+    searchInput.addEventListener('keypress', function(event) {
+        if (event.key === 'Enter') {
+            handleSearch();
+        }
+    });
+
+    // إنشاء الجسيمات
+    createParticles();
+
+    // إضافة تأثيرات إضافية
+    addHoverEffects();
+});
+
+// ==================== تأثيرات التحويم ====================
+function addHoverEffects() {
+    const buttons = document.querySelectorAll('.btn');
+    const helpCards = document.querySelectorAll('.help-card');
+
+    buttons.forEach(button => {
+        button.addEventListener('mouseenter', function() {
+            this.style.transition = 'all 0.3s ease';
+        });
+    });
+
+    helpCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transition = 'all 0.3s ease';
+        });
+    });
+}
+
+// ==================== إشعارات ====================
+function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: rgba(102, 126, 234, 0.9);
+        color: white;
+        padding: 15px 25px;
+        border-radius: 10px;
+        font-size: 14px;
+        z-index: 1000;
+        animation: slideInRight 0.3s ease-out;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    `;
+
+    if (type === 'warning') {
+        notification.style.background = 'rgba(244, 63, 94, 0.9)';
+    } else if (type === 'success') {
+        notification.style.background = 'rgba(34, 197, 94, 0.9)';
+    }
+
+    notification.textContent = message;
+    document.body.appendChild(notification);
+
+    // إضافة أنيميشن
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    `;
+    document.head.appendChild(style);
+
+    // إزالة الإشعار بعد 3 ثواني
+    setTimeout(() => {
+        notification.style.animation = 'slideOutRight 0.3s ease-out';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+// ==================== الاستجابة للأخطاء ====================
+window.addEventListener('error', function(event) {
+    console.error('حدث خطأ:', event.error);
+});
+
+// ==================== فحص الاتصال ====================
+function checkConnection() {
+    if (!navigator.onLine) {
+        showNotification('لا توجد اتصال إنترنت', 'warning');
+    }
+}
+
+window.addEventListener('online', function() {
+    showNotification('تم استعادة الاتصال بالإنترنت', 'success');
+});
+
+window.addEventListener('offline', function() {
+    showNotification('فقد الاتصال بالإنترنت', 'warning');
+});
+
+// فحص الاتصال عند تحميل الصفحة
+window.addEventListener('load', checkConnection);
+
+// ==================== تأثيرات الماوس المتقدمة ====================
+document.addEventListener('mousemove', function(e) {
+    // يمكن إضافة تأثيرات متابعة الماوس هنا إذا رغبت
+    const x = e.clientX;
+    const y = e.clientY;
+});
+
+// ==================== معالجة تغيير حجم الشاشة ====================
+window.addEventListener('resize', function() {
+    // يمكن إضافة معالجة إعادة حساب الجسيمات هنا
+});
+
+// ==================== منع الأخطاء غير المعالجة ====================
+window.addEventListener('unhandledrejection', function(event) {
+    console.error('وعد مرفوض بدون معالج:', event.reason);
+});
+
+console.log('صفحة الخطأ تم تحميلها بنجاح');
+```
+  </script>
+</body>
+</html>
